@@ -12,6 +12,8 @@ My two "servers" are tiny LattePanda Delta boards with 4 GB of RAM each. You can
 
 That's the whole point: **you don't need a big expensive server.**
 
+And it's not just a theory. This whole setup (a media server, a seedbox, ad blocking for the house, monitoring, and this dashboard) runs every day on two boards about the size of a coaster, with 4 GB of RAM each. If it runs on these, it'll run on almost anything.
+
 ## What it shows
 
 One screen, no scrolling:
