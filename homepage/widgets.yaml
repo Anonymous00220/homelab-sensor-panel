@@ -1,0 +1,23 @@
+---
+# Top to bottom: panda2 (Glances), then cinema (this box).
+- glances:
+    label: panda2
+    url: http://SEEDBOX_IP:61208
+    version: 4
+    cpu: true
+    mem: true
+    cputemp: true
+    units: imperial
+    disk:
+      - /rootfs
+      - /mnt/media8tb
+      - /mnt/videos
+      - /mnt/seeddata
+
+- resources:
+    label: cinema
+    cpu: true
+    memory: true
+    disk: /
+    cputemp: true
+    units: imperial

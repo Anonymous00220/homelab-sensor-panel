@@ -1,0 +1,28 @@
+# Run from this folder after copying ../homepage.env.example to ../homepage.env and filling it in.
+# Replace MEDIA_SERVER_IP and TAILSCALE_IP with your own addresses.
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.6.0
+    container_name: homepage
+    env_file:
+      - ../homepage.env  # HOMEPAGE_ALLOWED_HOSTS and every HOMEPAGE_VAR_ secret
+    environment:
+      PUID: 1000
+      PGID: 1000
+    ports:
+      - MEDIA_SERVER_IP:3000:3000
+      - 127.0.0.1:3000:3000  # for tailscale serve (HTTPS)
+      - TAILSCALE_IP:3000:3000
+    volumes:
+      - ../homepage:/app/config
+      - ../homepage/homelab.webmanifest:/app/public/images/homelab.webmanifest:ro  # phone app manifest
+    restart: unless-stopped
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.6
+    container_name: uptime-kuma
+    ports:
+      - MEDIA_SERVER_IP:3001:3001
+    volumes:
+      - ./kuma-data:/app/data
+    restart: unless-stopped

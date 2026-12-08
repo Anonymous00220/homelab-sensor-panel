@@ -1,0 +1,23 @@
+# Glances: read-only system stats API for Homepage on the media server.
+# Runs on the seedbox (panda2). API only (no web UI) and no password, so it must
+# only be reachable from the media server: see the ufw rule in the README.
+# Pinned to 4.x because Homepage's Glances widget speaks API version 4 (5.x changed it).
+# Measured on a 4 GB LattePanda Delta: ~96 MB idle, ~115 MB peak with the folders plugin.
+services:
+  glances:
+    image: nicolargo/glances:4.5.10
+    container_name: glances
+    restart: unless-stopped
+    network_mode: host
+    mem_limit: 150m
+    memswap_limit: 150m
+    environment:
+      - TZ=Etc/UTC
+      - GLANCES_OPT=-C /etc/glances/glances.conf -w --disable-webui -B SEEDBOX_IP -p 61208 --disable-plugin all --enable-plugin cpu,percpu,mem,memswap,load,uptime,quicklook,sensors,fs,folders
+    volumes:
+      - ./glances.conf:/etc/glances/glances.conf:ro
+      - /:/rootfs:ro,rslave
+      # One line per data drive you want rings for (read-only):
+      - /mnt/drive1:/mnt/drive1:ro,rslave
+      - /mnt/drive2:/mnt/drive2:ro,rslave
+      - /mnt/drive3:/mnt/drive3:ro,rslave

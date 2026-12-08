@@ -1,0 +1,13 @@
+---
+title: Homelab
+theme: dark
+color: violet
+headerStyle: clean
+hideVersion: true
+disableUpdateCheck: true
+statusStyle: dot
+target: _blank
+useEqualHeights: false
+layout:
+  Services:
+    style: column

@@ -1,0 +1,85 @@
+/* Homelab skin: one 480x800 page, Dracula base. Rings are drawn from data set by custom.js. */
+:root { --bg:#282a36; --card:#44475a; --track:#44475a; --text:#f8f8f2; --dim:#1bbfbf; --accent:#1bbfbf; --down:#ff5555; --warn:#ffb86c; }
+html, body, #__next, #page_wrapper, #inner_wrapper { background:var(--bg) !important; background-image:none !important; }
+#background, #footer, #version, #revalidate, .information-widget-search { display:none !important; }
+* { color:var(--text); backdrop-filter:none !important; text-shadow:none !important; }
+#page_container, #inner_wrapper { overflow-x:hidden; }
+#page_container > .container, #inner_wrapper { max-width:480px; margin:0 auto; padding:0 !important; min-height:0 !important; }
+
+/* system gauges: panda2, then cinema */
+#information-widgets { margin:4px 6px !important; padding:0 !important; border:0 !important; }
+#widgets-wrap { display:flex; flex-direction:column !important; width:100%; margin:0 !important; gap:4px; }
+#information-widgets-right:empty, #widgets-wrap > *:empty { display:none !important; }
+#widgets-wrap > * { display:flex !important; flex-direction:column !important; width:100%; align-self:stretch !important; background:var(--card); border-radius:10px; padding:2px 0 4px !important; margin:0 !important; }
+#widgets-wrap > * > div { width:100%; }
+#widgets-wrap > * > div:last-child:not(:has(.information-widget-resource)) { order:-1; color:var(--accent) !important; font-size:16px !important; font-weight:800 !important; line-height:20px; text-transform:uppercase; text-align:center; padding:0 !important; }
+#widgets-wrap div:has(> .information-widget-resource) { display:grid !important; grid-template-columns:repeat(3,1fr); gap:4px 0; }
+#widgets-wrap div:has(> .information-widget-resource:nth-child(4):last-child) { grid-template-columns:repeat(4,1fr); }
+.information-widget-resource { flex-direction:column !important; margin:0 !important; padding:0 !important; justify-content:flex-start; min-width:0; }
+.information-widget-resource > .resource-icon { display:none; }
+.information-widget-resource > div { margin:0 !important; min-width:0 !important; width:100%; align-items:center; text-align:center !important; }
+.information-widget-resource .text-xs { order:2; justify-content:center !important; gap:3px !important; font-size:11px !important; font-weight:700; line-height:13px; white-space:nowrap; }
+.information-widget-resource .text-xs * { color:var(--dim) !important; padding:0 !important; }
+.information-widget-resource[data-name]::after { content:attr(data-name); color:var(--accent); font-size:12px; font-weight:800; line-height:14px; text-transform:uppercase; }
+.information-widget-resource[data-name="cpu"] .text-xs, .information-widget-resource[data-name="temp"] .text-xs { visibility:hidden; }
+.resource-usage[data-ring] { order:1; position:relative; width:78px !important; height:78px !important; margin:2px 0 !important; border-radius:50% !important; box-shadow:0 0 0 2px var(--bg); background:var(--bg) !important; overflow:visible !important; } /* dark disc so empty segments show */
+.resource-usage[data-ring] > div { display:none; }
+.resource-usage[data-ring]::before { content:""; position:absolute; inset:0; background:conic-gradient(var(--c, var(--accent)) var(--deg, 0deg), var(--track) 0); -webkit-mask:var(--seg32) center/100% 100%; mask:var(--seg32) center/100% 100%; }
+.resource-usage[data-ring]::after { content:attr(data-ring); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; }
+
+/* services: compact one-line rows */
+#services { margin:0 6px !important; padding:0 !important; }
+#services, #services > div, .services-group { width:100% !important; flex-basis:100% !important; max-width:100% !important; padding:0 !important; margin-top:0; }
+.service-group-name, .services-group > button { display:none !important; }
+.services-list { display:flex !important; flex-direction:column !important; margin:0 !important; gap:3px; }
+.service { margin:0 !important; padding:0 !important; }
+.service-card { display:flex; align-items:center; height:44px; overflow:hidden; background:var(--card) !important; border:0 !important; border-radius:8px !important; box-shadow:none !important; margin:0 !important; padding:3px !important; }
+.service-title { width:112px; flex:none; }
+.service-name { color:var(--accent) !important; font-size:15px !important; font-weight:800 !important; padding:0 4px !important; }
+.service-card > div:not(.service-title-text):not(:first-child) { flex:1; min-width:0; }
+.service-container { display:flex; flex-wrap:nowrap !important; gap:3px; width:100%; }
+.service-block { flex:1; min-width:0; height:38px; margin:0 !important; padding:1px !important; justify-content:center; background:var(--bg) !important; border-radius:6px !important; overflow:hidden; }
+.service-block > div:first-child { font-size:14px !important; font-weight:800 !important; line-height:18px; white-space:nowrap; }
+.service-block > div:last-child { color:var(--dim) !important; font-size:9px !important; font-weight:800 !important; line-height:11px; white-space:nowrap; }
+.service-container:has(svg) { height:36px; padding:0 !important; margin:0 !important; align-items:center; justify-content:center; background:var(--bg) !important; border-radius:6px; }
+.service-container:has(svg) * { color:var(--down) !important; background:transparent !important; font-size:12px; }
+
+/* status colours */
+.service[data-name="Uptime Kuma"] .service-block:first-child > div:first-child { color:var(--accent) !important; }
+.service-block[data-alert] > div:first-child { color:var(--down) !important; }
+.bg-orange-400, .bg-amber-500, .bg-yellow-500 { background:var(--warn) !important; }
+.bg-rose-500, .bg-red-500 { background:var(--down) !important; }
+.bg-emerald-500, .bg-green-500 { background:var(--accent) !important; }
+
+/* spacing and error rows */
+#layout-groups { margin:0 6px !important; }
+.service-card > details { flex:1; min-width:0; padding:0 !important; }
+.service-card > details > summary { height:38px; margin:0 !important; padding:0 !important; display:flex; align-items:center; justify-content:center; background:var(--bg) !important; border-radius:6px; }
+.service-card > details > summary * { color:var(--down) !important; }
+.service-card > details[open] > div { display:none; } /* keep the page one screen tall */
+#widgets-wrap .information-widget-glances div:has(> .information-widget-resource) { grid-template-columns:repeat(4,1fr); } /* panda2: 7 rings, 2 rows */
+
+/* kiosk has no back button: the ring sections are never clickable */
+#information-widgets, #information-widgets * { pointer-events:none !important; cursor:default !important; }
+
+/* Pi-hole 4th block shows Allowed (value set by custom.js) */
+.service-block[data-allowed] > div { display:none; }
+.service-block[data-allowed]::before { content:attr(data-allowed); font-size:14px; font-weight:800; line-height:18px; text-align:center; }
+.service-block[data-allowed]::after { content:"ALLOWED"; color:var(--dim); font-size:9px; font-weight:800; line-height:11px; text-align:center; }
+.service-block[data-allowed] { display:flex; flex-direction:column; }
+
+/* panda2 trash rings: size as % of the drive, GB in the middle */
+.service[data-name="Trash GB"] .service-card { height:64px; }
+.service[data-name="Trash GB"] .service-block { height:60px; position:relative; display:block; background:transparent !important; }
+.service[data-name="Trash GB"] .service-block > div { display:none; }
+/* ring is drawn on the (otherwise hidden) value element, the number sits on top */
+.service[data-name="Trash GB"] .service-block > div:first-child { display:block; position:absolute; top:0; left:calc(50% - 23px); width:46px; height:46px; overflow:hidden; color:transparent !important; font-size:0 !important;
+  background:conic-gradient(var(--c, var(--accent)) var(--deg, 0deg), var(--track) 0); -webkit-mask:var(--seg20) center/100% 100%; mask:var(--seg20) center/100% 100%; }
+.service[data-name="Trash GB"] .service-block > div:first-child * { visibility:hidden; }
+.service[data-name="Trash GB"] .service-block::before { content:attr(data-trash); display:flex; align-items:center; justify-content:center; width:46px; height:46px; margin:0 auto; font-size:13px; font-weight:800; border-radius:50%; background:var(--bg); }
+.service[data-name="Trash GB"] .service-block::after { content:attr(data-drive); display:block; color:var(--accent); font-size:10px; font-weight:800; line-height:13px; text-align:center; text-transform:uppercase; }
+
+/* narrow phones: keep the 4th ring inside its card */
+@media (max-width:440px) { .resource-usage[data-ring] { width:72px !important; height:72px !important; } }
+/* cinema's rings: Homepage indents this row 12px, which clips the temp ring */
+#widgets-wrap > * > div { margin-left:0 !important; margin-right:0 !important; }

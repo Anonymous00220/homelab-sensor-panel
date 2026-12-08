@@ -1,0 +1,75 @@
+---
+- Services:
+    - Trash GB:
+        widget:
+          type: customapi
+          url: http://SEEDBOX_IP:61208/api/4/folders  # panda2 trash sizes; order matches TRASH in custom.js
+          refreshInterval: 60000
+          mappings:
+            - field: "0.size"
+              label: t0
+              format: number
+            - field: "1.size"
+              label: t1
+              format: number
+            - field: "2.size"
+              label: t2
+              format: number
+            - field: "3.size"
+              label: t3
+              format: number
+    - Uptime Kuma:
+        href: http://MEDIA_SERVER_IP:3001/status/homelab
+        widget:
+          type: uptimekuma
+          url: http://uptime-kuma:3001  # container name: the LAN address is not reachable from inside Docker
+          slug: homelab
+          fields: ["up", "down", "uptime"]
+    - qBittorrent:
+        href: http://SEEDBOX_IP:8080
+        widget:
+          type: qbittorrent
+          fields: ["download", "upload", "seed"]
+          url: http://SEEDBOX_IP:8080
+          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+          password: "{{HOMEPAGE_VAR_QBIT_PASS}}"
+    - Pi-hole:
+        href: http://SEEDBOX_IP:8081/admin
+        widget:
+          type: pihole
+          fields: ["queries", "blocked", "blocked_percent", "gravity"]  # custom.js shows "gravity" as Allowed
+          url: http://SEEDBOX_IP:8081
+          version: 6
+          key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
+    - Radarr:
+        href: http://SEEDBOX_IP:7878
+        widget:
+          type: radarr
+          fields: ["missing", "queued", "movies"]
+          url: http://SEEDBOX_IP:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+    - Sonarr:
+        href: http://SEEDBOX_IP:8989
+        widget:
+          type: sonarr
+          fields: ["wanted", "queued", "series"]
+          url: http://SEEDBOX_IP:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+    - Prowlarr:
+        href: http://SEEDBOX_IP:9696
+        widget:
+          type: prowlarr
+          fields: ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs"]
+          url: http://SEEDBOX_IP:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+    - Jellyfin:
+        href: http://MEDIA_SERVER_IP:8096
+        widget:
+          type: jellyfin
+          url: http://MEDIA_SERVER_IP:8096
+          version: 2
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+          enableBlocks: true
+          fields: ["movies", "series", "episodes"]
+          enableNowPlaying: false
+          enableUser: false
